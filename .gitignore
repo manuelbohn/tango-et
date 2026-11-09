@@ -1,4 +1,22 @@
 .DS_Store
+*.py
+*.docx
+*.tex
+scripts/recreate_coordinates.R
+scripts/run_stan_from_R.R
+scripts/__pycache__/*
+model/*
+node_modules/*
+package-lock.json
+package.json
+scripts/*
+TANGO_df_02sep26.RData
+visuals/task_model.pdf
+visuals/task_model.png
+visuals/task_model.pptx
+saves/webppl/*
+saves/synthetic_gaze_data.json
+
 
 # History files
 .Rhistory
