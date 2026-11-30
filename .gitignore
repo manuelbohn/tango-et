@@ -2,6 +2,7 @@
 *.py
 *.docx
 *.tex
+*.RData
 scripts/recreate_coordinates.R
 scripts/run_stan_from_R.R
 scripts/__pycache__/*
@@ -16,8 +17,10 @@ visuals/task_model.png
 visuals/task_model.pptx
 saves/webppl/*
 saves/synthetic_gaze_data.json
-
-
+saves/m1_1.rds
+saves/m2_2.rds
+paper/gafo_et_cover_letter.pdf
+data/TANGO_parsing_16nov26.R
 # History files
 .Rhistory
 .Rapp.history

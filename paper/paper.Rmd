@@ -1,5 +1,5 @@
 ---
-title             : "The cognitive processes underlying gaze following: an eye-tracking study"
+title             : "Prediction uncertainty in gaze following: an eye-tracking study"
 shorttitle        : "Eye-tracking gaze following"
 
 author: 
@@ -16,25 +16,25 @@ author:
     email         : "manuel.bohn@leuphana.de"
     role:
       - "Conceptualization"
-      - "Writing - Original Draft Preparation"
-      - "Writing - Review & Editing"
       - "Formal Analysis"
       - "Supervision"
+      - "Writing - Original Draft Preparation"
+      - "Writing - Review & Editing"
   - name          : "Monika Tschense"
     affiliation   : "1"
     role:
       - "Conceptualization"
-      - "Writing - Review & Editing"
       - "Investigation"
       - "Data curation"
+      - "Writing - Review & Editing"
   - name          : "Sebastian Wallot"
     affiliation   : "1"
     role:
       - "Conceptualization"
-      - "Writing - Review & Editing"
       - "Data curation"
       - "Formal Analysis"
       - "Supervision"
+      - "Writing - Review & Editing"
 
 
 affiliation:
@@ -44,10 +44,10 @@ affiliation:
     institution   : "Max Planck Institute for Evolutionary Anthropology, Leipzig, Germany"
 
 authornote: |
-  We thank ...
+  We thank Yulia Chunareva and Mohamad Hadi Azraq for help with the data collection.
 
 abstract: |
-  Gaze following has been proposed to reflect social vector estimation, in which observers estimate gaze direction from the position of the pupil within the eye. However, it remains unclear whether and how observers’ eye movements reflect this process. Fifty-five adults completed a gaze following task while their eye movements were tracked. Participants located a balloon hidden behind a hedge by following an agent’s gaze. We operationalized variability in estimated gaze vectors as the standard deviation of the angles of saccades from the agent’s eye region to the target region. In line with the predictions of the social vector estimation account, greater angular dispersion was associated with less precise gaze following. Lower dispersion of gaze vectors was associated with longer eye-region fixation duration, whereas more saccades within the eye region and between the eye and target regions were associated with higher angular dispersion. These findings are consistent with the proposal that gaze following can be described as social vector estimation and show that angular dispersion in overt eye movements is associated with gaze following performance.
+  Gaze following has been proposed to reflect social vector estimation, in which observers predict gaze direction from the position of the pupil within the eye. However, it remains unclear whether and how observers’ eye movements reflect this process. Fifty-five adults completed a gaze following task while their eye movements were tracked (data collected in 2025). Participants located a balloon hidden behind a hedge by following an agent’s gaze. We operationalized variability in estimated gaze vectors as the standard deviation of the angles of saccades from the agent’s eye region to the target region. In line with the predictions of the social vector estimation account, greater angular dispersion was associated with less precise gaze following. Lower dispersion of gaze vectors was associated with longer eye-region fixation duration, whereas more saccades within the eye region and between the eye and target regions were associated with higher angular dispersion. These findings are consistent with the proposal that gaze following can be described as social vector estimation and show that angular dispersion in overt eye movements is associated with gaze following performance.
   
 keywords          : "Gaze following, eye-tracking, cognitive model, social cognition"
 wordcount         : ""
@@ -64,7 +64,7 @@ tablelist         : no
 footnotelist      : no
 
 classoption       : "man"
-output            : papaja::apa6_docx
+output            : papaja::apa6_pdf
 ---
 
 ```{r setup, include = FALSE}
@@ -82,16 +82,20 @@ knitr::opts_chunk$set(cache.extra = knitr::rand_seed)
 options(papaja.digits = 3)
 ```
 
-The eyes have it -- or so it seems, given there are numerous short stories, novels, films, and scientific papers with this very title. Eyes are often described as windows into the mind [@grossmann2017eyes; @shepherd2010following], and gaze provides a seemingly simple way to infer what another person is attending to. Yet, following someone’s gaze is not quite as straightforward as it might seem: observers must infer gaze direction from visual cues, such as head direction or the position of the pupil within the eye. In this paper, we test a model that conceptualizes gaze following as social vector estimation by tracking participants’ eye movements during a gaze following task.
+<!-- # Public significance statement -->
 
-Gaze following has received particular attention in the developmental literature. It is seen as one of the earliest emerging forms of social cognition [@moore2008development; @del2019developmental; @shepherd2010following; @grossmann2017eyes] and as an important information source during language learning [@bohn2026language, @ccetinccelik2021eyes; @yu2007unified]. For example, @brooks2005development linked early gaze following accuracy to later language development. Gaze following continues to develop across adulthood, with particularly active phases early in life [@prein2024variation]. In adults, research has highlighted the important role of gaze following in cueing attention [@frischen2007gaze; @mckay2021visual] and social interaction more broadly [@hessels2020does; @schilbach2015eye]. Gaze following is also often studied in the context of Autism Spectrum Disorder as a potentially impaired process with downstream consequences for social interaction [@bottein2026patterns; @fletcher2009eye; @setien2023eye]. Given the widespread importance of gaze following, efforts have increased to automatically detect gaze direction to facilitate human machine interaction [@ghosh2023automatic; @zemblys2019gazenet].
+<!-- The study uses eyetracking to test how people follow gaze. Our findings support the prediction of a model treating gaze following as social vector estimation, in particular that people who are more variable in estimating such gaze vectors are also less precise in following gaze.  -->
+
+# Introduction
+
+Eyes are often described as windows into the mind [@grossmann2017eyes; @shepherd2010following], and gaze provides a seemingly simple way to infer what another person is attending to. Yet, following someone’s gaze is not quite as straightforward as it might seem: observers must infer gaze direction from visual cues, such as head direction or the position of the pupil within the eye. In this paper, we test a model that conceptualizes gaze following as social vector estimation by tracking participants’ eye movements during a gaze following task.
+
+Gaze following has received particular attention in the developmental literature. It is seen as one of the earliest emerging forms of social cognition [@moore2008development; @del2019developmental; @shepherd2010following; @grossmann2017eyes] and as an important information source during language learning [@bohn2026language; @ccetinccelik2021eyes; @yu2007unified]. Gaze following continues to develop across the life span, with particularly active phases early in life [@prein2024variation]. In adults, research has highlighted the important role of gaze following in cueing attention [@frischen2007gaze; @mckay2021visual] and social interaction more broadly [@hessels2020does; @schilbach2015eye]. Gaze following is also often studied in the context of Autism Spectrum Disorder as a potentially impaired process with downstream consequences for social interaction [@bottein2026patterns; @fletcher2009eye].
 
 Despite the importance of gaze following for theories of social learning and interaction, process-level theories for how people follow gaze are relatively rare. Most theories focus on how gaze following -- usually studied as the simultaneous movement of eyes and head -- might emerge in infancy [@triesch2006gaze; @ishikawa2022physiological] or how contextual factors such as the positioning of objects or head orientation affect gaze following [@recasens2015they; @lau2004learning]. Recently, @prein2024variation presented an account according to which gaze following can be explained as social vector estimation. 
-Onlookers determine gaze direction by locating the pupil within the eye and estimating a gaze vector from the eye center through the pupil. This estimation process is assumed to be noisy, with variability around the true gaze vector (i.e., a line that extends from the pupil center to the locus of attention). @prein2024variation therefore describe gaze following as drawing one or more vectors from a distribution centered on the true gaze vector, with a variable standard deviation. They define individual differences in gaze following accuracy as the individual-specific width (standard deviation) of this distribution. That is, individuals with lower gaze following accuracy show a greater width and higher standard deviation. Over repeated trials, the vector estimation process is predicted to leave a particular signature in the error-patterns of participants which can be captured via a -- highly reliable -- task specifically designed to measure individual differences in gaze following [@prein2024tango; @prein2025measuring]. According to the model, accuracy in gaze following depends on the gaze angle: trials in which the agent looks closer to the center should result in higher gaze following accuracy compared to trials in which the agent looks further to the side. This pattern has since been confirmed in data from adults [@prein2024variation] as well as children from 17 diverse communities across five continents [@bohn2026universal]. However, it remains unclear whether observers’ overt eye movements align with the process implied by this model.
+Onlookers determine gaze direction by locating the pupil within the eye and estimating a gaze vector from the eye center through the pupil (Fig. \@ref(fig:fig1)A). This estimation process is assumed to be noisy, with variability around the true gaze vector (i.e., a line that extends from the pupil center to the locus of attention). @prein2024variation therefore describe gaze following as drawing one or more vectors from a distribution centered on the true gaze vector, with a variable standard deviation. They define individual differences in gaze following accuracy as the individual-specific width (standard deviation) of this distribution. That is, individuals with lower gaze following accuracy show a greater width and higher standard deviation. Over repeated trials, the vector estimation process is predicted to leave a particular signature in the error-patterns of participants which can be captured via a task designed to measure individual differences in gaze following [@prein2024tango; @prein2025measuring]. According to the model, accuracy in gaze following depends on the gaze angle: trials in which the agent looks closer to the center should result in higher gaze following accuracy compared to trials in which the agent looks further to the side. This pattern has since been confirmed in data from adults [@prein2024variation] as well as children from 17 diverse communities across five continents [@bohn2026universal]. However, it remains unclear whether observers’ overt eye movements align with the process implied by this model.
 
-## The current study
-
-In the current study, participants worked on a gaze following task while we used eye-tracking to study their gaze-behavior. The model by @prein2024variation suggests that gaze following accuracy is a function of the variability with which onlookers estimate gaze vectors. We therefore predicted that greater dispersion in estimated gaze vectors would be associated with less precise gaze following. We indexed this variability as the standard deviation of the angles (relative to the vertical midline) of saccades from the agent’s eye region to the target region (see Fig. \@ref(fig:fig1)). We then explored whether scanning behavior was associated with this variability.
+In the current study, participants worked on a gaze following task while we used eye-tracking to study their gaze-behavior. The model by @prein2024variation suggests that gaze following accuracy is a function of the variability with which onlookers estimate gaze vectors. We therefore predicted that greater dispersion in estimated gaze vectors would be associated with less precise gaze following. We indexed this variability as the standard deviation of the angles (relative to the vertical midline) of saccades from the agent’s eye region to the target region (see Fig. \@ref(fig:fig1)A). We then explored how scanning the eye region was associated with variability in estimated gaze vectors.
 
 
 # Methods
@@ -100,26 +104,25 @@ In the current study, participants worked on a gaze following task while we used
 df <- read_csv("../data/trial_data.csv")
 ```
 
-The sample size and methods were pre-registered at: https://osf.io/k35cm. The analysis was not specified in the pre-registration. Data and analysis scripts can be found in the following repository: XX. 
-
 ## Participants
 
-A total of `r n_distinct(df$id)` adults participated in the study. Participants were recruited via e-mails and flyers for students and via the university’s participant pool (Sona Systems). To ensure that participants understood the voice-guided instructions and could follow the events on screen, we only recruited participants who reported being fluent in German (at least level B2) and having normal or corrected-to-normal vision. Additional eligibility criteria were: no neuro-psychological disorders and no permanent makeup in the eye area. In addition, ... were excluded from the data because ....
+A total of `r n_distinct(df$id)` adults (37 female) participated in the study. On average, participants were 21.40 years old (SD = 3.66), all reported having a higher education entrance degree. Participants were recruited via flyers and the university’s participant pool. To ensure that participants could follow instructions, we only recruited participants who reported being fluent in German (at least level B2) and having normal or corrected-to-normal vision. Additional eligibility criteria were: no neuro-psychological disorders and no permanent makeup in the eye area. Eight additional participants were excluded from the analysis because the eyetracking signal was lost due to vision aid reflections (4x), the experimental software crashed unexpectedly (3x), and the internet connection was interrupted (1x). Participants provided informed consent. Data was collected in 2025.The study adhered to the Helsinki declaration and did not involve deception, invasive or otherwise ethically problematic techniques. According to National jurisdiction, it therefore did not require a separate vote by a local Institutional Review Board (see German University Law § 22).
 
 ## Material and Procedure
 
-Behavioral data was collected using the TANGO-CC [@prein2025measuring]. Material was presented as an interactive online picture book on a computer screen (size: XX). Participants were introduced to a balloon game. On each trial, they saw an agent located in a window in the center of the screen (see Fig. \@ref(fig:fig1)A). A balloon fell from its starting position just below the agent down to the ground. On test trials, the balloon's fall was covered by a hedge, however, the agent’s gaze followed its trajectory, that is, the pupils and the iris were programmed so that they aligned with the center of the balloon moving behind the hedge. Once the balloon landed on the ground, the hedge moved down a bit and participants were instructed to locate the balloon by clicking the location on the hedge where they thought the balloon was using a mouse (??). On each trial, we recorded the exact x-coordinate of participant’s click. The dependent variable was imprecision, i.e. the absolute difference between the true x coordinate of the balloon (i.e., where the agent looks) and the x coordinate of the participant’s click. 
+Data was collected using the TANGO-CC [@prein2025measuring]. Material was presented as an interactive picture book on a computer screen. On each trial, participants saw an agent located in the center of the screen (see Fig. \@ref(fig:fig1)A). A balloon fell from its starting position below the agent to the ground. On test trials, the balloon's fall was covered by a hedge, however, the agent’s gaze followed its trajectory, that is, the pupils and the iris were programmed so that they aligned with the center of the balloon moving behind the hedge. Once the balloon landed on the ground, participants were instructed to locate the balloon by clicking on the hedge using a mouse. We recorded the exact x-coordinate of participant’s click. The dependent variable was imprecision, i.e. the absolute difference between the true x-coordinate of the balloon center (i.e., where the agent looks) and the x-coordinate of the participant’s click. 
 
-Participants completed a total of 34 trials. The first three trials were training trials in which the balloon was still visible. These trials were excluded, leaving us with 31 trials for the analysis. The balloon's landing location (absolute distance on the x-axis from the center of the screen) was randomly assigned. However, previous work has shown that the further away from the center the balloon lands, the more difficult a trial is [@prein2025measuring]. Therefore, the screen width was divided into ten bins, and randomization was constrained so that the bins were sampled as evenly as possible, while exact coordinates within each bin were randomly generated. Furthermore, the same bin could occur no more than twice in a row.
+Participants completed 34 trials. The first four trials were training trials in which the balloon was always visible. These trials were excluded, leaving us with 30 trials for the analysis. The balloon's landing location was randomly assigned. However, previous work has shown that the further away from the center the balloon lands, the more difficult a trial is [@prein2025measuring]. Therefore, the screen width was divided into ten bins, and randomization was constrained so that the bins were sampled as evenly as possible, while exact coordinates within each bin were randomly generated. Furthermore, the same bin could occur no more than twice in a row.
 
-While participants completed the TANGO-CC, their gaze behavior was tracked using the SR Research EyeLink 1000+ with a Weblink Plugin. Between trials, participants were asked to fixate a small circle on the screen at eye level of where the agent would be seen next. Gaze was sampled binocularly at 1000 Hz.
+Participants were seated in front of a 50 x 32.5 cm monitor with 60 Hz refresh rate. Their heads were stabilized with a chin and forehead rest with a distance of 85 cm between eyes and display. A 9-point calibration was performed at the beginning of the experimental trial. While participants completed the TANGO-CC, their gaze behavior was tracked using the SR Research EyeLink 1000+ with a Weblink Plugin. Between trials, participants were asked to fixate a small circle on the screen right between the eyes of the agent that appeared in the subsequent trial. Gaze was sampled binocularly at 500 Hz.
+
 
 ## Data analysis
 
 ```{r}
-# m1 = brm(absolute_click_distance ~
+# m1 = brm(absolute_click_distance | weights(cross_ROI_n_saccades) ~
 #            z_absolute_balloon_center_distance_x +
-#            z_sd_angle +
+#            z_sd_angle_eye_to_hedge +
 #            z_trial_number +
 #            (z_absolute_balloon_center_distance_x |id),
 #           data = df,
@@ -135,36 +138,57 @@ While participants completed the TANGO-CC, their gaze behavior was tracked using
 
 m1 <- readRDS("../saves/m1.rds")
 
-fixef_m1 <- fixef(m1) |> as_tibble(rownames = "pred") |> mutate_if(is.numeric, round, 2)
-```
+# m1_1 = brm(absolute_click_distance | weights(cross_ROI_n_saccades) ~
+#            z_absolute_balloon_center_distance_x +
+#            z_sd_angle +
+#            z_trial_number +
+#            (z_absolute_balloon_center_distance_x |id),
+#           data = df,
+#           chains = 4,
+#           cores = 4,
+#           iter = 2000,
+#           warmup = 1000,
+#           threads = threading(2),
+#           family = skew_normal()
+#           )
+# 
+# saveRDS(m1_1, "../saves/m1_1.rds")
 
+m1_1 <- readRDS("../saves/m1_1.rds")
+
+
+fixef_m1 <- 
+  bind_rows(
+    fixef(m1) |> as_tibble(rownames = "pred") |> mutate_if(is.numeric, round, 2) |> mutate(predictor = "SD(eye-to-hedge saccades)"),
+    fixef(m1_1) |> as_tibble(rownames = "pred") |> mutate_if(is.numeric, round, 2)|> mutate(predictor = "SD(all saccades)")
+  )
+```
 ```{r}
-# ndata <- df |> 
-#   select(absolute_balloon_center_distance_x, z_absolute_balloon_center_distance_x) |> 
-#   distinct(absolute_balloon_center_distance_x, .keep_all = T) |> 
-#   expand_grid(z_sd_angle = c(-1,0,1)) |> 
-#   mutate(z_trial_number = 0)
-# 
-# post <- fitted(m1, newdata = ndata, re_formula = NA)%>%
-#   as_tibble() %>%
-#   bind_cols(ndata)
-# 
-# p1 <- ggplot()+
-#   geom_smooth(data = post, aes(x = absolute_balloon_center_distance_x, y = Estimate, ymin = Q2.5, ymax = Q97.5, col = z_sd_angle, group = z_sd_angle), stat = "identity", alpha = .25)+
+# p1 <- fixef_m1 |>
+#   filter(pred != "Intercept",
+#          )|>
+#   mutate(pred = recode(pred,
+#                        z_absolute_balloon_center_distance_x = "target\nposition",
+#                        z_sd_angle_eye_to_hedge = "sd angle",
+#                        z_sd_angle = "sd angle",
+#                        z_trial_number = "trial\nnumber")) |>
+#   ggplot(aes(x = Estimate, y = pred, col = predictor))+
+#   geom_vline(xintercept = 0, lty = 3)+
+#   geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5), position = position_dodge(width = 0.25))+
+#   scale_color_colorblind(name = "Predictor in model")+
+#   labs(x = "Model estimate", y="Model predictor")+
 #   theme_bw()+
-#   scale_color_viridis_c(name = "sd angle", breaks = c(-1,0,1), labels = c("-1 SD","avg.", "+1 SD"))+
-#   scale_fill_distiller(name = "sd angle", labels = c("high (+1 SD)", "medium", "low (-1 SD)"))+
-#   labs(x = "Target landing position(distance from center)", y="Imprecision")+
-#   theme(legend.position = c(0.15,0.7), legend.box.background = element_rect(colour = "black"))
+#   theme(#legend.position = c(0.8, 0.8), 
+#         legend.position = "bottom", 
+#         legend.direction = "vertical",
+#         legend.background = element_rect(colour = 'black', fill = 'white', linetype='solid'))
 ```
 
 
-
 ```{r}
-# m2 = brm(sd_angle ~ 
+# m2 = brm(sd_angle_eye_to_hedge | weights(cross_ROI_n_saccades)  ~
 #           z_eyes_fixation_duration +
 #           z_eyes_n_saccades +
-#           z_cross_ROI_n_saccades +
 #           z_trial_number +
 #           (1 |id),
 #           data = df,
@@ -180,22 +204,51 @@ fixef_m1 <- fixef(m1) |> as_tibble(rownames = "pred") |> mutate_if(is.numeric, r
 
 m2 <- readRDS("../saves/m2.rds")
 
-fixef_m2 <- fixef(m2) |> as_tibble(rownames = "pred")|> mutate_if(is.numeric, round, 3)
+# m2_2 = brm(sd_angle | weights(cross_ROI_n_saccades)  ~
+#           z_eyes_fixation_duration +
+#           z_eyes_n_saccades +
+#           z_trial_number +
+#           (1 |id),
+#           data = df,
+#           chains = 4,
+#           cores = 4,
+#           iter = 2000,
+#           warmup = 1000,
+#           threads = threading(2),
+#           family = skew_normal()
+#           )
+# 
+# saveRDS(m2_2, "../saves/m2_2.rds")
+
+m2_2 <- readRDS("../saves/m2_2.rds")
+
+
+fixef_m2 <- 
+  bind_rows(
+    fixef(m2) |> as_tibble(rownames = "pred")|> mutate_if(is.numeric, round, 3) |> mutate(dv = "SD(eye-to-hedge saccades)"),
+    fixef(m2_2) |> as_tibble(rownames = "pred")|> mutate_if(is.numeric, round, 3) |> mutate(dv = "SD(all saccades)")
+  )
+    
 ```
+
 ```{r}
-# p2 <- fixef(m2) |> as_tibble(rownames = "pred")|>
+# p2 <- fixef_m2|>
 #   filter(pred != "Intercept",
 #          )|>
-#   mutate(pred = recode(pred, 
-#                        z_eyes_fixation_duration = "eye fixation\nduration", 
+#   mutate(pred = recode(pred,
+#                        z_eyes_fixation_duration = "eye fixation\nduration",
 #                        z_eyes_n_saccades = "eye\nsaccades",
-#                        z_cross_ROI_n_saccades = "cross ROI\nsaccades",
-#                        z_trial_number = "trial\nnumber")) |> 
-#   ggplot(aes(x = Estimate, y = pred))+
+#                        z_trial_number = "trial\nnumber")) |>
+#   ggplot(aes(x = Estimate, y = pred, col = dv))+
 #   geom_vline(xintercept = 0, lty = 3)+
-#   geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5))+
+#   geom_pointrange(aes(xmin = Q2.5, xmax = Q97.5), position = position_dodge(width = 0.25))+
 #   labs(x = "Model estimate", y="Model predictor")+
-#   theme_bw()
+#   scale_color_colorblind(name = "Dependent variable")+
+#   theme_bw()+
+#   theme(#legend.position = c(0.8, 0.8), 
+#         legend.position = "bottom", 
+#         legend.direction = "vertical",
+#         legend.background = element_rect(colour = 'black', fill = 'white', linetype='solid'))
 ```
 
 ```{r}
@@ -204,40 +257,43 @@ fixef_m2 <- fixef(m2) |> as_tibble(rownames = "pred")|> mutate_if(is.numeric, ro
 
 
 ```{r}
-#plot_grid(pi, p1, p2, rel_widths = c(1,0.75,0.5), nrow = 1, labels = c("A", "B", "C"))
+#plot_grid(pi, p1, p2, rel_widths = c(1,0.5,0.5), nrow = 1, labels = c("A", "B", "C"))
 ```
 
 ```{r}
 #ggsave("../visuals/fig1.pdf", width = 14, height = 4)
 ```
 
-```{r fig1, include = T, fig.cap = " A) Screenshot from the gaze following task. Inset shows a schematic depiction of how sd angle reflects variability in multiple estimated gaze vectors. B) Predicted imprecision for different landing positions of the ballon (target) colored lines shows different levels of sd angle, error bands and bars show 95\\% CrIs. C) Model estimates from model 2 for different predictors of sd angle (with 95\\% CrI).", out.width="100%"}
+```{r fig1, include = T, fig.cap = " A) Screenshot from the gaze following task. Inset shows a schematic depiction of how sd angle reflects variability in multiple estimated gaze vectors. B) Predicted imprecision for different landing positions of the balloon (target). Colored lines show different levels of sd angle, error bands and bars show 95\\% CrIs. C) Model estimates from model 2 for different predictors of sd angle (with 95\\% CrI).", out.width="100%"}
 knitr::include_graphics("../visuals/fig1.pdf")
 ```
 
-Eye-tracking data was pre-processed by ... . 
+Fixations and saccades were extracted using the EyeLink 1000 Plus on-line parser algorithm (velocity threshold: 30°/sec, acceleration threshold: 8000°/sec^2, saccadic motion threshold: 0.15°). We defined two regions of interest (ROI), one spanning the eye region of the agent and one spanning the lower hedge region. Cross region saccades were defined as saccades with starting position in the eye region and landing position in the hedge region or vice versa. 
 
-We defined two regions of interest (ROI), ... . `sd angle` was computed ...
+We computed two versions of the SD of saccade angle as measures of dispersion per trial: one using only saccades from the eye to the hedge region and one using saccades in both directions. The reason was that the precision of the estimate of the SD depends on the number of saccades available for estimation. From a theoretical perspective, saccades from the eye to the hedge region are more important because they correspond most closely to the gaze vectors in the computational model. Yet, the number of saccades from the eye to the hedge region are smaller in number compared to saccades in both directions. Because the model assumes that variability in vector estimation is a stable property of the individual, saccades from the hedge to the eyes also provide information about the variability in vector estimation. We ran all analysis using both variables. The name of this variable in the models below is: `sd angle`.
 
-The trial-by-trial data was analysed using Bayesian multilevel regression models implemented in `R` via the package `brms` [@burkner2017brms] using default priors. For the first analysis, we modeled imprecision (i.e. absolute click distance) as a skew normal distribution. The model included a random intercept for participant with random slopes for `target position`, that is, the balloon's absolute position on the x-axis. The focal fixed-effect predictor was `sd angle`, defined as the standard deviation of the angles (in radians) of saccades from the eye region to the hedge region within a given trial (see Fig. \@ref(fig:fig1)A). In addition, `target position` was also included as a fixed effect.
+The trial-by-trial data was analysed using Bayesian multilevel regression models implemented in `R` via the package `brms` [@burkner2017brms] using default priors. For the first analysis, we modeled imprecision (i.e., absolute click distance) as a skew normal distribution. The model included a random intercept for `participant` with random slopes for `target position`, that is, the balloon's absolute position on the x-axis. The focal fixed-effect predictor was `sd angle` (see Fig. \@ref(fig:fig1)A). In addition, `target position` was also included as a fixed effect. 
+As noted above, the precision of the `sd angle` estimate depends on the number of saccades available for estimation. To account for the difference in precision of the `sd angle` estimate, we weighted trials by the number of cross ROI saccades using the `weights()` syntax in the `brm` function. As a consequence, trials with more cross ROI saccades -- and therefore more precise SD estimates -- received more weight when estimating the influence of `sd angle` on click precision.
 
-For the second analysis, `sd angle` was also modeled as a skew normal distribution. The model included a random intercept for participant. Fixed effect predictors were: `eye saccades`, the number of saccades within the eye ROI; `eye fixation duration`, the time spent looking at the eye ROI (in ms??); `cross ROI saccades`, the number of saccades between the eye and hedge ROI. For both models, trial number was included as a control predictor and all predictors were scaled and centered before inclusion in the analysis. 
+For the second analysis, `sd angle` was also modeled as a skew normal distribution. As in the model before, trials were weighted by the number of cross ROI saccades. The model included a random intercept for `participant`. Fixed effect predictors were `eye saccades`, the number of saccades within the eye ROI, and `eye fixation duration`, the time spent looking at the eye ROI (in ms). All models included trial number as a control predictor and all predictors were scaled and centered before inclusion in the analysis. 
+
+## Transparency and openness.
+
+The sample size and methods were pre-registered at: https://osf.io/k35cm. The analysis was not specified in the pre-registration. Data and analysis scripts can be found in the following repository: https://github.com/manuelbohn/tango-et 
 
 # Results
 
-In the first model, as expected, target `target position` was positively associated with limprecision ($\beta$ = `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x") |> pull(Estimate)` 95% Credible Interval (CrI;`r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x") |> pull(Q2.5)` to `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x") |> pull(Q97.5)`), indicating that participants were less precise when the balloon landed farther from the center. Trial number was not clearly associated with imprecision ($\beta$ = `r fixef_m1 |> filter(pred == "z_trial_number") |> pull(Estimate)`; 95% CrI (`r fixef_m1 |> filter(pred == "z_trial_number") |> pull(Q2.5)` to `r fixef_m1 |> filter(pred == "z_trial_number") |> pull(Q97.5)`). Crucially, `sd angle` was positively associated with localization error ($\beta$ = `r fixef_m1 |> filter(pred == "z_sd_angle") |> pull(Estimate)`; 95% CrI (`r fixef_m1 |> filter(pred == "z_sd_angle") |> pull(Q2.5)` to `r fixef_m1 |> filter(pred == "z_sd_angle") |> pull(Q97.5)`), showing that more variable gaze vectors related to higher imprecision (see Fig. \@ref(fig:fig1)B).
+In the first model, as expected, `target position` was positively associated with imprecision (eye-to-hedge saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(eye-to-hedge saccades)") |> pull(Estimate)` 95% Credible Interval [`r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(eye-to-hedge saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(eye-to-hedge saccades)") |> pull(Q97.5)`]; all saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(all saccades)") |> pull(Estimate)` 95% CrI [`r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(all saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_absolute_balloon_center_distance_x", predictor == "SD(all saccades)") |> pull(Q97.5)`]), indicating that participants were less precise when the balloon landed farther from the center. Trial number was positively associated with imprecision, suggesting a decrease in performance over time (eye-to-hedge saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(eye-to-hedge saccades)") |> pull(Estimate)`; 95% CrI [`r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(eye-to-hedge saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(eye-to-hedge saccades)") |> pull(Q97.5)`]; all saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(all saccades)") |> pull(Estimate)`; 95% CrI [`r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(all saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_trial_number", predictor == "SD(all saccades)") |> pull(Q97.5)`]). Crucially, `sd angle` was positively associated with localization error (eye-to-hedge saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_sd_angle_eye_to_hedge", predictor == "SD(eye-to-hedge saccades)") |> pull(Estimate)`; 95% CrI [`r fixef_m1 |> filter(pred == "z_sd_angle_eye_to_hedge", predictor == "SD(eye-to-hedge saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_sd_angle_eye_to_hedge", predictor == "SD(eye-to-hedge saccades)") |> pull(Q97.5)`]; all saccades: $\beta$ = `r fixef_m1 |> filter(pred == "z_sd_angle", predictor == "SD(all saccades)") |> pull(Estimate)`; 95% CrI [`r fixef_m1 |> filter(pred == "z_sd_angle", predictor == "SD(all saccades)") |> pull(Q2.5)`, `r fixef_m1 |> filter(pred == "z_sd_angle", predictor == "SD(all saccades)") |> pull(Q97.5)`]), showing that more variable gaze vectors related to higher imprecision (see Fig.\@ref(fig:fig1)B).
 
-The second model predicting `sd angle` also showed no clear effect of trial ($\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_trial_number") |> pull(Estimate), digits = 3)`; 95% CrI (`r apa_num(fixef_m2 |> filter(pred == "z_trial_number") |> pull(Q2.5), digits = 3)` to `r apa_num(fixef_m2 |> filter(pred == "z_trial_number") |> pull(Q97.5), digits = 3)`). `Eye fixation duration` duration was negatively associated with `sd angle` ($\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration") |> pull(Estimate), digits = 3)`; 95% CrI (`r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration") |> pull(Q2.5), digits = 3)` to `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration") |> pull(Q97.5), digits = 3)`) indicating that longer looking times were associated with lower angular dispersion. `Eye saccades` ($\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades") |> pull(Estimate), digits = 3)`; 95% CrI (`r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades") |> pull(Q2.5), digits = 3)` to `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades") |> pull(Q97.5), digits = 3)`) and `cross ROI saccades` ($\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_cross_ROI_n_saccades") |> pull(Estimate), digits = 3)`; 95% CrI (`r apa_num(fixef_m2 |> filter(pred == "z_cross_ROI_n_saccades") |> pull(Q2.5), digits = 3)` to `r apa_num(fixef_m2 |> filter(pred == "z_cross_ROI_n_saccades") |> pull(Q97.5), digits = 3)`) were positively associated with sd angle (see Fig. \@ref(fig:fig1)C). 
+The second model predicting `sd angle` showed a weakly positive effect of trial (eye-to-hedge saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(eye-to-hedge saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(eye-to-hedge saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(eye-to-hedge saccades)") |> pull(Q97.5), digits = 3)`]; all saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(all saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(all saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_trial_number",dv == "SD(all saccades)") |> pull(Q97.5), digits = 3)`]). `Eye fixation duration` was negatively associated with `sd angle`, indicating that longer looking times were associated with lower angular dispersion. However, this effect was stronger and more robust when all saccades were used to estimate the SD (eye-to-hedge saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(eye-to-hedge saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(eye-to-hedge saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(eye-to-hedge saccades)") |> pull(Q97.5), digits = 3)`]; all saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(all saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(all saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_eyes_fixation_duration",dv == "SD(all saccades)") |> pull(Q97.5), digits = 3)`]). The number of `Eye saccades` was positively associated with `sd angle` suggesting that more saccades between the eyes were associated with more dispersion in estimated gaze vectors (eye-to-hedge saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(eye-to-hedge saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(eye-to-hedge saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(eye-to-hedge saccades)") |> pull(Q97.5), digits = 3)`]; all saccades: $\beta$ = `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(all saccades)") |> pull(Estimate), digits = 3)`; 95% CrI [`r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(all saccades)") |> pull(Q2.5), digits = 3)`, `r apa_num(fixef_m2 |> filter(pred == "z_eyes_n_saccades",dv == "SD(all saccades)") |> pull(Q97.5), digits = 3)`]; see Fig. \@ref(fig:fig1)C). 
 
 # Discussion
 
-The present study tested the implications of a process model of gaze following, in particular, that gaze following can be described as a form of social vector estimation. Participants completed a gaze following task while their gaze behavior was tracked. As predicted by the model, we found that more variable estimated gaze vectors were associated with larger imprecision in gaze following. The variability of estimated gaze vectors was smaller (more precise) on trials in which participants spent more time looking at the eyes. Variability was larger on trials with more saccades around the eyes and more saccades between eyes and target region.
+The present study tested the implications of a process model of gaze following, in particular, that gaze following can be described as a form of social vector estimation [@prein2024variation]. Participants completed a gaze following task while their gaze behavior was tracked. As predicted by the model, we found that more variable gaze vectors were associated with larger imprecision in gaze following. The variability of estimated gaze vectors was smaller (more precise) on trials in which participants spent more time looking at the eyes. Variability was larger on trials with more saccades around the eyes and more saccades between eyes and target region.
 
-The key prediction of the process model was confirmed. The variability in estimated gaze vectors was positively related to imprecision, meaning that the more variable gaze vectors were, the more imprecise participants' clicks were. In the model of @prein2024variation variability of gaze vector estimates was used as a measure of individual differences and estimated across trials from the behavioral data only. Here we could show that the relation between variability and imprecision holds in real time on a trial-by-trial level, which provides empirical support for the process that was only implied in previous work. It is important to point out that the standard deviation itself is a noisy measure because its precision depends on the number of saccades available. The association between saccade count and angular dispersion may reflect differences in scanning behavior or task difficulty, but it may also partly reflect differences in the number of observations used to estimate the standard deviation. Using a fixed time window instead of a self-paced task might increase the number of saccades per trial, providing more observations for estimating the standard deviation. 
+The key prediction of the process model was confirmed. The variability in estimated gaze vectors was positively related to imprecision, meaning that the more variable gaze vectors were, the more imprecise participants' clicks were. In the model of @prein2024variation, variability of gaze vector estimates was used as a measure of individual differences and estimated across trials from the behavioral click data only. Here we could show that the relation between variability and imprecision holds in real time on a trial-by-trial level, which provides empirical support for the process that was only implied in previous work. It is important to point out that the SD itself is a noisy measure because its precision depends on the number of saccades available. We accounted for this by weighing trials by the number of saccades available for estimation and by also running the model using saccades from the eye to the hedge region to estimate the SD. Both models converged on the same qualitative interpretation indicating a robust finding. The fact that the association was somewhat stronger when considering all saccades suggests that measurement precision plays an important role. We therefore think that using a fixed time window instead of a self-paced task would be useful to increase the number of saccades per trial. 
 
-The second model offers some suggestions for which gaze patterns influence the variability of gaze vector estimates. Trials with longer eye-region fixation durations showed lower angular dispersion. In contrast, more saccades within the eye region and between the eye and hedge regions were associated with higher dispersion. This pattern is consistent with the possibility that longer inspection of the pupil supports more precise gaze-direction estimates. Previous research has shown that there are individual differences in how people scan faces [@mehoudar2014faces; @peterson2016individual]. As a next step, it would therefore be interesting to look for specific scan patterns that (groups of) individuals use to see if they are differentially associated with more precise gaze vector estimates and eventually more precise responses. 
-
-Limitations of our study are the aforementioned self-paced nature of the task. Increasing the number of data points the standard deviation of the estimated gaze vectors can be computed from would increase the precision of the measurement. The data signature predicted by the model of @prein2024variation has been found in children from diverse cultural backgrounds. The current study, however, tested adults recruited in a university context in Germany, limiting the generalizability of the findings. Increasing the diversity of the sample is therefore an important next step, particularly given evidence of cultural variation in how people scan faces [@blais2008culture].
+The analysis of the saccade variability (`sd angle`) offered some suggestions for which gaze patterns influence the variability of gaze vector estimates. Trials with longer eye-region fixation durations showed lower angular dispersion. In contrast, more saccades within the eye region and between the eye and hedge regions were associated with higher dispersion. This general pattern held for both ways of estimating the SD. It is consistent with the possibility that longer inspection of the pupil supports more precise gaze-direction estimates. Previous research has shown that there are individual differences in how people scan faces [@mehoudar2014faces; @peterson2016individual]. As a next step, it would therefore be interesting to look for specific scan patterns that (groups of) individuals use to see if they are differentially associated with more precise gaze vector estimates and eventually more precise responses. Furthermore, increasing the diversity of the sample beyond the adults recruited in a university context in Germany would be important to generalize the results.
 
 To conclude, the present study provides empirical support for a model that describes gaze following as social vector estimation. As such, it provides an important contribution to building a computational theory of basic social cognition. 
 

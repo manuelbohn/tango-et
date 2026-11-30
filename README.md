@@ -12,9 +12,9 @@ Prein, J.C., Bohn, M., Tschense, M., Wallot, S. (2026). The cognitive processes 
 
 ```
 .
-├── data                        <-- combined eye-tracking and behavioral data
+├── data                        <-- combined eye-tracking and behavioral data set
 ├── visuals                     <-- saved figures
-├── paper                       <-- manuscript file including analysis script
+├── paper                       <-- manuscript file including analysis scripts
 └── saves                       <-- saved intermediate results from analysis
 
 ```
